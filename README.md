@@ -1,10 +1,15 @@
 # Luhn checksum validate/generate
 
-Building a checkout flow means catching typos in credit card numbers before they hit your payment gateway. This utility handles the math for validating and generating Luhn check digits without pulling in external packages.
-
-The one real gotcha you will run into is the index parity. When you double every second digit from the right, your starting index shifts based on the total string length being even or odd. Hardcoding the loop to start at a fixed index will cause your validation to fail on half of your test cards.
-
 ```
 luhn.py
 ```
-Check the test suite next to the implementation to see the math in action. It relies entirely on the Python standard library, so you can drop it straight into your storefront backend without managing extra dependencies or network calls.
+Run the Python Luhn Checksum test next to the implementation for concrete examples.
+
+Validate and generate Luhn check digits (cards, IDs) — pure, dependency-free.
+
+Python Luhn Checksum uses only the python standard library; there is no service or dependency to install.
+
+## Common questions
+
+**Why is there no client library in the dependencies?**  
+One is not needed: the call is a single HTTPS call inside `luhn.py`, and `python3` is the only tooling involved. For a luhn example that is the entire dependency story.
